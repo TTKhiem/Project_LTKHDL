@@ -89,8 +89,8 @@ Each question notebook retains a group-authored section for method choices, inte
 |---|---|---|
 | Q1 | Within comparable URL-length and TLD strata, which URL-structure features differ between phishing and benign URLs, and are the direction and magnitude consistent across strata and reasonable grouping choices? | Tiết Trọng Khiêm |
 | Q2 | How is HTTPS associated with phishing labels before and after stratifying by TLD and URL length, and does the association persist under domain bootstrap and alternative grouping choices? | Tiết Trọng Khiêm |
-| Q3 | Does the TLD/label relationship change when rare TLDs are pooled and URL length is considered? | Lê Kiến Quốc |
-| Q4 | Do repeated hostnames have a different phishing share from singleton hostnames, and how does this vary by TLD? | Lê Kiến Quốc |
+| Q3 | What else does a TLD reveal, once the URL structure is known? | Lê Kiến Quốc |
+| Q4 | Do phishing attacks reuse registered domains? | Lê Kiến Quốc |
 | Q5 | How consistent is the auxiliary abuse metadata with main labels under URL and hostname matching rules? | Trịnh Tấn Phát |
 | Q6 | Can a URL be classified as phishing or benign at prediction time using available features? | Trịnh Tấn Phát |
 
