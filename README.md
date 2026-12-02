@@ -56,6 +56,7 @@ From the repository root, create and activate the declared Python 3.11 environme
 ```bash
 conda env create -f environment.yml
 conda activate phishguard-vn
+python -m ipykernel install --sys-prefix --name phishguard-vn --display-name "Python (phishguard-vn)"
 python -m jupyter lab
 ```
 
@@ -69,19 +70,21 @@ Run notebooks in this order so that source checks and preprocessing assumptions 
 
 The notebooks locate the repository root using `environment.yml` and load CSVs from `data/raw/`. `src/data_io.py` and `src/url_utils.py` contain small shared helpers used by multiple notebooks; analysis choices, tables, plots, and interpretations remain visible in the notebooks.
 
-## EDA snapshot and remaining group work
+## EDA snapshot
 
 The main file contains 53,116 URL rows: 36,706 phishing and 16,410 benign. The auxiliary file contains 36,706 URL rows and six observed `abuse_type` values, including the intentional `unknown` category. The EDA notebooks show counts before and after joins, compare URL-key and hostname grains, and report uncertainty/robustness where required. Inspect their executed tables and figures for the detailed Q1–Q5 evidence.
 
-### Group findings — complete before submission
+### EDA findings (LLM-assisted synthesis; see LLM_USAGE.md)
 
-1. `[Finding supported by notebook evidence; explain its practical meaning.]`
-2. `[Finding supported by notebook evidence; explain its practical meaning.]`
-3. `[Finding supported by notebook evidence; explain its practical meaning.]`
-4. `[Most surprising finding or an apparent conflict between analyses.]`
-5. `[Shared limitation and a concrete next step.]`
+1. **URL structure:** In comparable TLD × length strata, the average unweighted Cliff’s delta was 0.432 for subdomain count (positive in 34/34 groups) and 0.356 for special-character ratio (positive in 29/34). Path/query ratios were sparse, and entropy changed direction when analysis was restricted to gold/silver.
+2. **HTTPS:** The raw phishing share was 9.10% for HTTPS versus 71.72% for non-HTTPS. The TLD/length-adjusted Mantel–Haenszel OR was 0.274 (domain-bootstrap 95% CI 0.153–0.417), but collection tier/source patterns make HTTPS unsuitable as a safety rule.
+3. **TLD:** In domain-grouped 5-fold validation, AUC rose from 0.9374 for URL structure alone to 0.9596 with TLD category and 0.9640 with the rarer-TLD groups. Extreme raw TLD rates also reflect the dataset’s sources and confidence tiers.
+4. **Repeated domains:** Repeated domains had a mean per-domain phishing rate of 98.82%, compared with 15.79% for singletons; the TLD-standardized gap was 72.77 percentage points. The 11+ URL bucket was only 12.09%, so the relationship is not monotonic.
+5. **Auxiliary table:** URL normalization matched all 36,706 auxiliary rows, while exact-string matching covered 0.632%; unknown represented 89.0%. Since the auxiliary table is phishing-only, this is an internal key/consistency audit rather than independent label validation.
 
-Each question notebook retains a group-authored section for method choices, interpretation, limitations, and final answers. The group must complete those sections, confirm dataset approval and related-work status, and record actual LLM assistance in `LLM_USAGE.md` before submission. The computed outputs are evidence for students to review and explain, not a substitute for their own conclusions or reflections.
+These results describe the supplied dataset. They should guide review and follow-up analysis, not be treated as causal effects or real-world phishing probabilities. Source, tier, prevalence, and repeated hosting remain important limitations.
+
+Each question notebook includes the method, results, interpretation and limitations. The Q1–Q5 answer text and README synthesis were prepared with disclosed LLM assistance from the executed notebook outputs. The group should review the analyses, confirm dataset approval and related-work status, and make sure each member can explain the methods and findings at presentation. Individual reflections remain the responsibility of each student.
 
 ## Research questions
 

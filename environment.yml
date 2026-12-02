@@ -8,6 +8,7 @@ dependencies:
   - matplotlib
   - scipy
   - scikit-learn
+  - statsmodels
   - xgboost
   - jupyterlab
   - ipykernel

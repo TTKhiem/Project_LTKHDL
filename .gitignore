@@ -16,4 +16,8 @@ __pycache__/
 */.ipynb_checkpoints/
 .DS_Store
 Thumbs.db
-openspec/
+# Track synced main specs; keep local change plans and archives ignored.
+!openspec/
+openspec/*
+!openspec/specs/
+misc/
