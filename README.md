@@ -1,6 +1,6 @@
-# PhishGuardVN: Vietnamese URL Phishing Analysis
+# USG (URL Scam Guard): Vietnamese URL Phishing Analysis
 
-PhishGuardVN is a CSC17104 Programming for Data Science project using the public PhishVN URL dataset. It combines dataset exploration, five observational research questions, and a domain-aware phishing classification study. The results describe this dataset and are not a production URL safety service.
+USG (URL Scam Guard) is a CSC17104 Programming for Data Science project using the public PhishVN URL dataset. It combines dataset exploration, five observational research questions, and a domain-aware phishing classification study. The results describe this dataset and are not a production URL safety service.
 
 ## Team and ownership
 
@@ -51,7 +51,7 @@ Q1–Q5 address course-specific questions about URL structure, HTTPS association
 - **Q3 — TLD:** In domain-grouped five-fold validation, AUC increased from 0.9374 with URL structure alone to 0.9596 with TLD category and 0.9640 with rare-TLD groups. Extreme raw TLD rates also reflect source and confidence-tier composition.
 - **Q4 — Repeated domains:** The mean per-domain phishing rate was 98.82% for repeated `dom` values and 15.79% for singletons. The TLD-standardized difference was 72.77 percentage points. The 11+ URL group had a 12.09% phishing rate, so the relationship was not monotonic. The source `dom` field was not independently validated against the Public Suffix List.
 - **Q5 — Auxiliary metadata:** Normalized URL matching covered all 36,706 auxiliary rows, while exact-string matching covered 0.632%. `unknown` represented 89.0% of auxiliary rows. Because this table covers phishing URLs only, the result is an internal key/consistency audit, not independent label validation.
-- **Q6 — Classification:** Random Forest led the Dummy baseline and Logistic Regression in domain-grouped CV (average precision 0.9827 versus 0.7019 and 0.9803). At the F2-selected validation threshold of 0.052, held-out test average precision was 0.9781 and ROC-AUC was 0.9719. Precision was 75.7%, recall 99.6%, and F1 0.860. The model missed 20 phishing URLs and flagged 1,630 of 3,845 benign URLs, a 42.4% false-positive rate (specificity 57.6%). Train, validation, and test phishing prevalence was 70.2%, 78.5%, and 57.0%, respectively, so the validation threshold may not transfer.
+- **Q6 — Classification:** Random Forest led the Dummy baseline and Logistic Regression in domain-grouped CV (average precision 0.9827 versus 0.7019 and 0.9803). At the F2-selected validation threshold of 0.052, held-out test average precision was 0.9781 and ROC-AUC was 0.9721. Precision was 75.7%, recall 99.6%, and F1 0.860. The model missed 20 phishing URLs and flagged 1,630 of 3,845 benign URLs, a 42.4% false-positive rate (specificity 57.6%). Train, validation, and test phishing prevalence was 70.2%, 78.5%, and 57.0%, respectively, so the validation threshold may not transfer.
 
 These results are dataset-specific. Source bias, confidence tiers, class prevalence, repeated hosting, and partition shift limit generalization. Predictive associations and feature importance do not establish causation or real-world phishing probabilities. See the notebooks for methods, uncertainty, robustness checks, visualizations, and detailed limitations.
 
@@ -61,8 +61,8 @@ The declared environment uses Python 3.11. From the repository root:
 
 ```bash
 conda env create -f environment.yml
-conda activate phishguard-vn
-python -m ipykernel install --sys-prefix --name phishguard-vn --display-name "Python (phishguard-vn)"
+conda activate usg
+python -m ipykernel install --sys-prefix --name usg --display-name "Python (USG)"
 python -m jupyter lab
 ```
 
@@ -74,4 +74,4 @@ Run notebooks in this order:
 4. `notebooks/02_analysis_q5.ipynb`
 5. `notebooks/03_ml_question.ipynb`
 
-Run Jupyter from the repository root. The notebooks load data from `data/raw/`; `src/data_io.py` and `src/url_utils.py` contain shared, non-mutating helpers. Q6 was rerun from top to bottom with Python 3.11.18 in a temporary environment created from `environment.yml`; the environment was removed after execution. The saved notebook outputs are from this Python 3.11 run.
+Run Jupyter from the repository root. The notebooks load data from `data/raw/`; `src/data_io.py` and `src/url_utils.py` contain shared, non-mutating helpers. The saved notebook outputs were regenerated with Python 3.11.18 after the English-language edits.

@@ -1,4 +1,4 @@
-name: phishguard-vn
+name: usg
 channels:
   - conda-forge
 dependencies:
